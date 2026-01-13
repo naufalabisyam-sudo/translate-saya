@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANSLATE SAYA ULTIMATE - SEJAJAR EDITION</title>
+    <link href="https://fonts.cdnfonts.com/css/minecraftia" rel="stylesheet">
+    
+    <style>
+        @keyframes rgb-flow {
+            0% { border-color: #ff0000; box-shadow: 0 0 15px #ff0000; }
+            33% { border-color: #00ff00; box-shadow: 0 0 15px #00ff00; }
+            66% { border-color: #0000ff; box-shadow: 0 0 15px #0000ff; }
+            100% { border-color: #ff0000; box-shadow: 0 0 15px #ff0000; }
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), 
+                        url('https://images.wallpapersden.com/image/download/roblox-cool-4k_bWlmbGWUmZqaraWkpJRmbmdlrWZnZ2U.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            margin: 0;
+            color: white;
+            font-family: 'Minecraftia', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .header-banner {
+            width: 100%;
+            height: 100px;
+            border-bottom: 5px solid #fff;
+            background-image: url('https://images.wallpapersden.com/image/download/roblox-cool-4k_bWlmbGWUmZqaraWkpJRmbmdlrWZnZ2U.jpg');
+            background-size: cover;
+            background-position: center 20%;
+            animation: rgb-flow 3s linear infinite;
+        }
+
+        h1 {
+            text-shadow: 4px 4px #000;
+            margin: 20px 0;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .roblox-ui {
+            width: 95%;
+            max-width: 1200px;
+            background: rgba(20, 20, 22, 0.95);
+            padding: 20px;
+            border: 4px solid #fff;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            animation: rgb-flow 5s linear infinite;
+        }
+
+        /* PERBAIKAN: GRID SEJAJAR */
+        .grid { 
+            display: flex; 
+            flex-direction: row; /* Memaksa sejajar ke samping */
+            gap: 20px; 
+            align-items: flex-start;
+        }
+
+        .column {
+            flex: 1; /* Memberi ruang yang sama besar kiri dan kanan */
+            display: flex;
+            flex-direction: column;
+        }
+
+        label { 
+            font-size: 10px; 
+            color: #00E289; 
+            margin-bottom: 8px; 
+            text-transform: uppercase; 
+        }
+
+        select, textarea {
+            background: #111;
+            color: #fff;
+            border: 2px solid #555;
+            padding: 12px;
+            font-family: 'Minecraftia', sans-serif;
+            width: 100%;
+            box-sizing: border-box;
+            outline: none;
+            border-radius: 4px;
+        }
+
+        textarea { 
+            height: 250px; 
+            resize: none; 
+            font-size: 14px; 
+        }
+
+        .btn-group { 
+            display: flex; 
+            gap: 8px; 
+            margin-top: 10px; 
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            border-bottom: 4px solid rgba(0,0,0,0.5);
+            cursor: pointer;
+            color: white;
+            font-family: 'Minecraftia', sans-serif;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .btn:active { transform: translateY(2px); border-bottom: 2px solid rgba(0,0,0,0.5); }
+        .btn-tr { background: #00E289; color: #000; font-weight: bold; }
+        .btn-del { background: #F74B4E; }
+        .btn-spk { background: #00A2FF; }
+
+        .rtl-mode { direction: rtl; text-align: right; font-size: 24px !important; }
+        .big-font { font-size: 20px !important; }
+
+        /* Responsif untuk HP agar tetap nyaman */
+        @media (max-width: 768px) {
+            .grid { flex-direction: column; }
+            textarea { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-banner"></div>
+    <h1>TRANSLATE SAYA ULTIMATE</h1>
+
+    <div class="roblox-ui">
+        <div class="grid">
+            <div class="column">
+                <label>DARI (AUTO DETECT):</label>
+                <div style="height: 45px; margin-bottom: 2px; visibility: hidden;"></div>
+                <textarea id="tIn" placeholder="Masukkan teks..."></textarea>
+                <div class="btn-group">
+                    <button class="btn btn-del" onclick="hapus()">HAPUS</button>
+                    <button class="btn btn-spk" onclick="suara('tIn')">BACA</button>
+                </div>
+            </div>
+
+            <div class="column">
+                <label>KE BAHASA TUJUAN:</label>
+                <select id="lTo" onchange="aturGaya()" style="margin-bottom: 5px;">
+                    <option value="" disabled selected>-- PILIH BAHASA TUJUAN --</option>
+                    <optgroup label="ENGLISH (3 VARIAN)">
+                        <option value="en-US">ENGLISH (USA)</option>
+                        <option value="en-GB">ENGLISH (UK)</option>
+                        <option value="en-AU">ENGLISH (AUSTRALIA)</option>
+                    </optgroup>
+                    <optgroup label="NASIONAL">
+                        <option value="id">INDONESIA MODERN</option>
+                        <option value="id-old">INDONESIA KLASIK</option>
+                    </optgroup>
+                    <optgroup label="EROPA & SEKITAR">
+                        <option value="it">ITALIA</option>
+                        <option value="de">JERMAN</option>
+                        <option value="uk">UKRAINA</option>
+                        <option value="ka">GEORGIA</option>
+                        <option value="ru">RUSIA</option>
+                        <option value="fr">PRANCIS</option>
+                        <option value="es">SPANYOL</option>
+                        <option value="nl">BELANDA</option>
+                    </optgroup>
+                    <optgroup label="ASIA">
+                        <option value="ms">MELAYU</option>
+                        <option value="th">THAILAND</option>
+                        <option value="zh-CN">CHINA TRADISIONAL</option>
+                        <option value="zh-TW">CHINA MODERN</option>
+                        <option value="ja">JEPANG</option>
+                        <option value="ko">KOREA</option>
+                    </optgroup>
+                    <optgroup label="DAERAH (JAWA)">
+                        <option value="jv-ka">JAWA KRAMA ALUS</option>
+                        <option value="jv-kl">JAWA KRAMA LUGU</option>
+                        <option value="jv-ng">JAWA NGOKO</option>
+                        <option value="su">SUNDA</option>
+                        <option value="mad">MADURA</option>
+                    </optgroup>
+                    <optgroup label="TIMUR TENGAH">
+                        <option value="ar-hr">ARAB (HAROKAT)</option>
+                        <option value="ar">ARAB (MODERN)</option>
+                    </optgroup>
+                </select>
+                <textarea id="tOut" readonly placeholder="Hasil terjemahan..."></textarea>
+                <div class="btn-group">
+                    <button id="btnGas" class="btn btn-tr" onclick="mulaiTranslate()">TRANSLATE</button>
+                    <button class="btn btn-spk" onclick="suara('tOut')">BACA</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function hapus() {
+            document.getElementById('tIn').value = "";
+            document.getElementById('tOut').value = "";
+            document.getElementById('tOut').className = "";
+            document.getElementById('lTo').selectedIndex = 0;
+        }
+
+        function aturGaya() {
+            const out = document.getElementById('tOut');
+            const val = document.getElementById('lTo').value;
+            out.className = "";
+            if (val.includes('ar') || val.includes('th') || val.includes('zh') || val.includes('uk') || val.includes('ka') || val.includes('ru')) out.classList.add('big-font');
+            if (val.includes('ar')) out.classList.add('rtl-mode');
+        }
+
+        function suara(tid) {
+            const t = document.getElementById(tid).value;
+            if(!t) return;
+            window.speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+        }
+
+        async function mulaiTranslate() {
+            const text = document.getElementById('tIn').value.trim();
+            const toFull = document.getElementById('lTo').value;
+            const out = document.getElementById('tOut');
+            const btn = document.getElementById('btnGas');
+
+            if(!text || !toFull) return alert("Isi teks dan pilih bahasa tujuan!");
+
+            btn.disabled = true;
+            btn.innerText = "WAIT...";
+
+            try {
+                const dRes = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=${encodeURIComponent(text)}`);
+                const dData = await dRes.json();
+                const sl = dData[2];
+
+                let tl = toFull.split('-')[0];
+                let query = text;
+
+                if(toFull === "id-old") query = "ejaan lama: " + text;
+                if(toFull === "jv-ka") query = "krama alus: " + text;
+                if(toFull === "jv-kl") query = "krama lugu: " + text;
+                if(toFull === "jv-ng") query = "ngoko: " + text;
+                if(toFull === "ar-hr") query = "harakat: " + text;
+
+                const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(query)}`);
+                const data = await res.json();
+
+                if (data && data[0]) {
+                    let hasil = "";
+                    data[0].forEach(s => { if(s[0]) hasil += s[0]; });
+                    out.value = hasil.replace(/ejaan lama:|krama alus:|krama lugu:|ngoko:|harakat:|translate to/gi, "").trim();
+                    aturGaya();
+                }
+            } catch (e) {
+                out.value = "Error koneksi!";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "TRANSLATE";
+            }
+        }
+    </script>
+</body>
+</html>
